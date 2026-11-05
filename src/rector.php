@@ -184,7 +184,6 @@ use Rector\Php80\Rector\NotIdentical\MbStrContainsRector;
 use Rector\Php80\Rector\NotIdentical\StrContainsRector;
 use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
 use Rector\Php80\Rector\Ternary\GetDebugTypeRector;
-use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php81\Rector\FuncCall\NullToStrictIntPregSlitFuncCallLimitArgRector;
 use Rector\Php81\Rector\MethodCall\RemoveReflectionSetAccessibleCallsRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
@@ -481,7 +480,6 @@ return static function (RectorConfig $config): void {
         StrEndsWithRector::class,
         StrStartsWithRector::class,
         // PHP 8.1
-        ArrayToFirstClassCallableRector::class,
         NullToStrictIntPregSlitFuncCallLimitArgRector::class,
         ReadOnlyPropertyRector::class,
         RemoveReflectionSetAccessibleCallsRector::class,
