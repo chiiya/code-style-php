@@ -4,7 +4,6 @@ namespace Chiiya\CodeStyle;
 
 use Rector\CodeQuality\Rector\Assign\CombinedAssignRector;
 use Rector\CodeQuality\Rector\AssignOp\NewArrayItemConcatAssignToAssignRector;
-use Rector\CodeQuality\Rector\BooleanAnd\RemoveUselessIsObjectCheckRector;
 use Rector\CodeQuality\Rector\BooleanAnd\RepeatedAndNotEqualToNotInArrayRector;
 use Rector\CodeQuality\Rector\BooleanAnd\SimplifyEmptyArrayCheckRector;
 use Rector\CodeQuality\Rector\BooleanNot\ReplaceConstantBooleanNotRector;
@@ -14,7 +13,6 @@ use Rector\CodeQuality\Rector\BooleanOr\RepeatedOrEqualToInArrayRector;
 use Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector;
 use Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector;
 use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
-use Rector\CodeQuality\Rector\Class_\InnerFunctionToPrivateMethodRector;
 use Rector\CodeQuality\Rector\Class_\ReturnIteratorInDataProviderRector;
 use Rector\CodeQuality\Rector\ClassConstFetch\VariableConstFetchToClassConstFetchRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
@@ -24,38 +22,26 @@ use Rector\CodeQuality\Rector\ClassMethod\OptionalParametersAfterRequiredRector;
 use Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
 use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
-use Rector\CodeQuality\Rector\Expression\TernaryFalseExpressionToIfRector;
-use Rector\CodeQuality\Rector\For_\ForRepeatedCountToOwnVariableRector;
-use Rector\CodeQuality\Rector\Foreach_\ForeachItemsAssignToEmptyArrayToAssignRector;
 use Rector\CodeQuality\Rector\Foreach_\ForeachToInArrayRector;
 use Rector\CodeQuality\Rector\Foreach_\SimplifyForeachToCoalescingRector;
 use Rector\CodeQuality\Rector\FuncCall\ArrayMergeOfNonArraysToSimpleArrayRector;
-use Rector\CodeQuality\Rector\FuncCall\CallUserFuncWithArrowFunctionToInlineRector;
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
 use Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector;
 use Rector\CodeQuality\Rector\FuncCall\InlineIsAInstanceOfRector;
 use Rector\CodeQuality\Rector\FuncCall\IsAWithStringWithThirdArgumentRector;
 use Rector\CodeQuality\Rector\FuncCall\RemoveSoleValueSprintfRector;
-use Rector\CodeQuality\Rector\FuncCall\SetTypeToCastRector;
 use Rector\CodeQuality\Rector\FuncCall\SimplifyFuncGetArgsCountRector;
 use Rector\CodeQuality\Rector\FuncCall\SimplifyInArrayValuesRector;
-use Rector\CodeQuality\Rector\FuncCall\SimplifyStrposLowerRector;
 use Rector\CodeQuality\Rector\FuncCall\SingleInArrayToCompareRector;
 use Rector\CodeQuality\Rector\FuncCall\UnwrapSprintfOneArgumentRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\CodeQuality\Rector\Identical\BooleanNotIdenticalToNotIdenticalRector;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyArraySearchRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyBoolIdenticalTrueRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyConditionsRector;
 use Rector\CodeQuality\Rector\Identical\StrlenZeroToIdenticalEmptyStringRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
-use Rector\CodeQuality\Rector\If_\CombineIfRector;
 use Rector\CodeQuality\Rector\If_\ConsecutiveNullCompareReturnsToNullCoalesceQueueRector;
-use Rector\CodeQuality\Rector\If_\ExplicitBoolCompareRector;
-use Rector\CodeQuality\Rector\If_\ObjectExplicitBoolCompareRector;
-use Rector\CodeQuality\Rector\If_\ShortenElseIfRector;
-use Rector\CodeQuality\Rector\If_\SimplifyIfElseToTernaryRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfNotNullReturnRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfNullableReturnRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
@@ -64,9 +50,7 @@ use Rector\CodeQuality\Rector\LogicalAnd\LogicalToBooleanRector;
 use Rector\CodeQuality\Rector\NotEqual\CommonNotEqualRector;
 use Rector\CodeQuality\Rector\NullsafeMethodCall\CleanupUnneededNullsafeOperatorRector;
 use Rector\CodeQuality\Rector\Property\FixClassCaseSensitivityVarDocblockRector;
-use Rector\CodeQuality\Rector\StmtsAwareInterface\MoveInnerFunctionToTopLevelRector;
 use Rector\CodeQuality\Rector\Switch_\SingularSwitchToIfRector;
-use Rector\CodeQuality\Rector\Switch_\SwitchTrueToMatchRector;
 use Rector\CodeQuality\Rector\Ternary\ArrayKeyExistsTernaryThenValueToCoalescingRector;
 use Rector\CodeQuality\Rector\Ternary\NumberCompareToMaxFuncCallRector;
 use Rector\CodeQuality\Rector\Ternary\SimplifyTautologyTernaryRector;
@@ -96,14 +80,12 @@ use Rector\DeadCode\Rector\BinaryOp\RemoveRedundantTypeCheckRector;
 use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\BooleanAnd\RemoveAndTrueRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
+use Rector\DeadCode\Rector\Class_\RemoveParentDelegatingClassMethodRector;
 use Rector\DeadCode\Rector\ClassConst\RemoveUnusedPrivateClassConstantRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveArgumentFromDefaultParentCallRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveDuplicatedReturnSelfDocblockRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveMixedDocblockOverruledByNativeTypeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveParentDelegatingClassMethodRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveParentDelegatingConstructorRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveReturnTagIncompatibleWithNativeTypeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveTestsOverriddenPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector;
@@ -125,7 +107,6 @@ use Rector\DeadCode\Rector\For_\RemoveDeadIfForeachForRector;
 use Rector\DeadCode\Rector\For_\RemoveDeadLoopRector;
 use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
 use Rector\DeadCode\Rector\FuncCall\RemoveFilterVarOnExactTypeRector;
-use Rector\DeadCode\Rector\FunctionLike\RemoveDeadReturnRector;
 use Rector\DeadCode\Rector\If_\ReduceAlwaysFalseIfOrRector;
 use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
 use Rector\DeadCode\Rector\If_\RemoveDeadIfBlockRector;
@@ -156,9 +137,7 @@ use Rector\DeadCode\Rector\TryCatch\RemoveDeadTryCatchRector;
 use Rector\EarlyReturn\Rector\If_\ChangeIfElseValueAssignToEarlyReturnRector;
 use Rector\EarlyReturn\Rector\If_\RemoveAlwaysElseRector;
 use Rector\EarlyReturn\Rector\Return_\PreparedValueToEarlyReturnRector;
-use Rector\EarlyReturn\Rector\StmtsAwareInterface\ReturnEarlyIfVariableRector;
 use Rector\Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector;
-use Rector\Naming\Rector\Foreach_\RenameForeachValueVariableToMatchExprVariableRector;
 use Rector\Php70\Rector\FuncCall\MultiDirnameRector;
 use Rector\Php70\Rector\FunctionLike\ExceptionHandlerTypehintRector;
 use Rector\Php70\Rector\If_\IfToSpaceshipRector;
@@ -194,7 +173,6 @@ use Rector\Php82\Rector\New_\FilesystemIteratorSkipDotsRector;
 use Rector\Php83\Rector\BooleanAnd\JsonValidateRector;
 use Rector\Php83\Rector\Class_\ReadOnlyAnonymousClassRector;
 use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
-use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
 use Rector\Php83\Rector\FuncCall\DynamicClassConstFetchRector;
 use Rector\Php83\Rector\FuncCall\RemoveGetClassGetParentClassNoArgsRector;
 use Rector\Php84\Rector\Foreach_\ForeachToArrayAllRector;
@@ -222,17 +200,17 @@ use Rector\Privatization\Rector\ClassConst\PrivatizeFinalClassConstantRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
 use Rector\Privatization\Rector\Property\PrivatizeFinalClassPropertyRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
-use Rector\TypeDeclaration\Rector\BooleanAnd\BinaryOpNullableToInstanceofRector;
 use Rector\TypeDeclaration\Rector\Class_\AddTestsVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Class_\PropertyTypeFromStrictSetterGetterRector;
+use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromMockObjectRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector;
+use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddMethodCallBasedStrictParamTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeBasedOnPHPUnitDataProviderRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeFromPropertyTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeDeclarationBasedOnParentClassMethodRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeFromTryCatchTypeRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanConstReturnsRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanStrictReturnsRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\KnownMagicClassMethodTypeRector;
@@ -240,10 +218,8 @@ use Rector\TypeDeclaration\Rector\ClassMethod\NarrowBoolDocblockReturnTypeRector
 use Rector\TypeDeclaration\Rector\ClassMethod\NarrowObjectReturnTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\NumericReturnTypeFromStrictReturnsRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\NumericReturnTypeFromStrictScalarReturnsRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ParamTypeByParentCallTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\PrivateMethodReturnTypeFromStrictNewArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNullableTypeRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromMockObjectRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnCastRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnNewRector;
@@ -260,7 +236,6 @@ use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeFromAssertInstanceOfRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
-use Rector\TypeDeclaration\Rector\Empty_\EmptyOnNullableObjectToInstanceOfRector;
 use Rector\TypeDeclaration\Rector\FuncCall\AddArrayAnyAllClosureParamTypeRector;
 use Rector\TypeDeclaration\Rector\FuncCall\AddArrayFunctionClosureParamTypeRector;
 use Rector\TypeDeclaration\Rector\FuncCall\AddArrowFunctionParamArrayWhereDimFetchRector;
@@ -273,7 +248,6 @@ use Rector\TypeDeclaration\Rector\FunctionLike\AddClosureParamTypeFromVariableCa
 use Rector\TypeDeclaration\Rector\FunctionLike\AddReturnTypeDeclarationFromYieldsRector;
 use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector;
 use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictSetUpRector;
-use Rector\TypeDeclaration\Rector\While_\WhileNullableToInstanceofRector;
 use Rector\TypeDeclarationDocblocks\Rector\Property\MergePhpstanDocTagIntoNativeRector;
 use Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector;
 
@@ -285,45 +259,33 @@ return static function (RectorConfig $config): void {
         ArrayKeyExistsTernaryThenValueToCoalescingRector::class,
         ArrayMergeOfNonArraysToSimpleArrayRector::class,
         BooleanNotIdenticalToNotIdenticalRector::class,
-        CallUserFuncWithArrowFunctionToInlineRector::class,
         ChangeArrayPushToArrayAssignRector::class,
         CleanupUnneededNullsafeOperatorRector::class,
-        CombineIfRector::class,
         CombinedAssignRector::class,
         CommonNotEqualRector::class,
         CompactToVariablesRector::class,
         ConsecutiveNullCompareReturnsToNullCoalesceQueueRector::class,
         ConvertStaticToSelfRector::class,
         DirnameDirConcatStringToDirectStringPathRector::class,
-        ExplicitBoolCompareRector::class,
         ExplicitReturnNullRector::class,
         FixClassCaseSensitivityVarDocblockRector::class,
-        FlipTypeControlToUseExclusiveTypeRector::class,
-        ForRepeatedCountToOwnVariableRector::class,
-        ForeachItemsAssignToEmptyArrayToAssignRector::class,
         ForeachToInArrayRector::class,
         InlineArrayReturnAssignRector::class,
         InlineConstructorDefaultToPropertyRector::class,
         InlineIfToExplicitIfRector::class,
         InlineIsAInstanceOfRector::class,
-        InnerFunctionToPrivateMethodRector::class,
         IsAWithStringWithThirdArgumentRector::class,
         LocallyCalledStaticMethodToNonStaticRector::class,
         LogicalToBooleanRector::class,
-        MoveInnerFunctionToTopLevelRector::class,
         NewArrayItemConcatAssignToAssignRector::class,
         NumberCompareToMaxFuncCallRector::class,
-        ObjectExplicitBoolCompareRector::class,
         OptionalParametersAfterRequiredRector::class,
         RemoveSoleValueSprintfRector::class,
-        RemoveUselessIsObjectCheckRector::class,
         RepeatedAndNotEqualToNotInArrayRector::class,
         RepeatedOrEqualToInArrayRector::class,
         ReplaceConstantBooleanNotRector::class,
         ReplaceMultipleBooleanNotRector::class,
         ReturnIteratorInDataProviderRector::class,
-        SetTypeToCastRector::class,
-        ShortenElseIfRector::class,
         SimplifyArraySearchRector::class,
         SimplifyBoolIdenticalTrueRector::class,
         SimplifyConditionsRector::class,
@@ -332,20 +294,16 @@ return static function (RectorConfig $config): void {
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         SimplifyForeachToCoalescingRector::class,
         SimplifyFuncGetArgsCountRector::class,
-        SimplifyIfElseToTernaryRector::class,
         SimplifyIfNotNullReturnRector::class,
         SimplifyIfNullableReturnRector::class,
         SimplifyIfReturnBoolRector::class,
         SimplifyInArrayValuesRector::class,
-        SimplifyStrposLowerRector::class,
         SimplifyTautologyTernaryRector::class,
         SimplifyUselessVariableRector::class,
         SingleInArrayToCompareRector::class,
         SingularSwitchToIfRector::class,
         StrlenZeroToIdenticalEmptyStringRector::class,
-        SwitchTrueToMatchRector::class,
         TernaryEmptyArrayArrayDimFetchToCoalesceRector::class,
-        TernaryFalseExpressionToIfRector::class,
         TernaryImplodeToImplodeRector::class,
         ThrowWithPreviousExceptionRector::class,
         UnnecessaryTernaryExpressionRector::class,
@@ -383,7 +341,6 @@ return static function (RectorConfig $config): void {
         RemoveDeadInstanceOfAssertRector::class,
         RemoveDeadInstanceOfRector::class,
         RemoveDeadLoopRector::class,
-        RemoveDeadReturnRector::class,
         RemoveDeadStmtRector::class,
         RemoveDeadTryCatchRector::class,
         RemoveDeadZeroAndOneOperationRector::class,
@@ -391,7 +348,6 @@ return static function (RectorConfig $config): void {
         RemoveDoubleAssignRector::class,
         RemoveDoubleSelfAssignRector::class,
         RemoveDuplicatedCaseInSwitchRector::class,
-        RemoveDuplicatedReturnSelfDocblockRector::class,
         RemoveEmptyClassMethodRector::class,
         RemoveFilterVarOnExactTypeRector::class,
         RemoveMixedDocblockOverruledByNativeTypeRector::class,
@@ -402,7 +358,6 @@ return static function (RectorConfig $config): void {
         RemoveNullTagValueNodeRector::class,
         RemoveParentCallWithoutParentRector::class,
         RemoveParentDelegatingClassMethodRector::class,
-        RemoveParentDelegatingConstructorRector::class,
         RemovePhpVersionIdCheckRector::class,
         RemoveRedundantTypeCheckRector::class,
         RemoveReturnTagIncompatibleWithNativeTypeRector::class,
@@ -436,9 +391,6 @@ return static function (RectorConfig $config): void {
         ChangeIfElseValueAssignToEarlyReturnRector::class,
         PreparedValueToEarlyReturnRector::class,
         RemoveAlwaysElseRector::class,
-        ReturnEarlyIfVariableRector::class,
-        // Naming
-        RenameForeachValueVariableToMatchExprVariableRector::class,
         // Privatization
         FinalizeTestCaseClassRector::class,
         PrivatizeFinalClassConstantRector::class,
@@ -489,7 +441,6 @@ return static function (RectorConfig $config): void {
         Utf8DecodeEncodeToMbConvertEncodingRector::class,
         VariableInStringInterpolationFixerRector::class,
         // PHP 8.3
-        AddOverrideAttributeToOverriddenMethodsRector::class,
         AddTypeToConstRector::class,
         DynamicClassConstFetchRector::class,
         JsonValidateRector::class,
@@ -538,19 +489,16 @@ return static function (RectorConfig $config): void {
         AddReturnTypeFromTryCatchTypeRector::class,
         AddTestsVoidReturnTypeWhereNoReturnRector::class,
         AddVoidReturnTypeWhereNoReturnRector::class,
-        BinaryOpNullableToInstanceofRector::class,
         BoolReturnTypeFromBooleanConstReturnsRector::class,
         BoolReturnTypeFromBooleanStrictReturnsRector::class,
         ClosureReturnTypeFromAssertInstanceOfRector::class,
         ClosureReturnTypeRector::class,
-        EmptyOnNullableObjectToInstanceOfRector::class,
         KnownMagicClassMethodTypeRector::class,
         NarrowArrayAnyAllNullableParamTypeRector::class,
         NarrowBoolDocblockReturnTypeRector::class,
         NarrowObjectReturnTypeRector::class,
         NumericReturnTypeFromStrictReturnsRector::class,
         NumericReturnTypeFromStrictScalarReturnsRector::class,
-        ParamTypeByParentCallTypeRector::class,
         PrivateMethodReturnTypeFromStrictNewArrayRector::class,
         PropertyTypeFromStrictSetterGetterRector::class,
         ReturnNullableTypeRector::class,
@@ -571,7 +519,6 @@ return static function (RectorConfig $config): void {
         TypedPropertyFromCreateMockAssignRector::class,
         TypedPropertyFromStrictConstructorRector::class,
         TypedPropertyFromStrictSetUpRector::class,
-        WhileNullableToInstanceofRector::class,
         // Type declarations (docblocks)
         MergePhpstanDocTagIntoNativeRector::class,
     ]);
