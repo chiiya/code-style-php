@@ -2,6 +2,11 @@
 
 All notable changes to `code-style-php` will be documented in this file.
 
+## 4.1.0 - 2026-11-05
+
+- **Rector**: removed the 26 rules deprecated in Rector 2.8, which no longer runs them and prints a warning for each on every run; added `ExplicitNullableObjectInstanceRector`, which replaces the deprecated nullable-object `instanceof` rules (`BinaryOpNullableToInstanceofRector`, `EmptyOnNullableObjectToInstanceOfRector`, `FlipTypeControlToUseExclusiveTypeRector`, `ObjectExplicitBoolCompareRector`, `WhileNullableToInstanceofRector`).
+- Requires `rector/rector ^2.8`.
+
 ## 4.0.0 - 2026-08-24
 
 Full ruleset audit against php-cs-fixer 3.95, kubawerlos/php-cs-fixer-custom-fixers 3.37 and Rector 2.6.
