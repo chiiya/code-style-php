@@ -21,7 +21,7 @@
         "php": "^8.2",
         "friendsofphp/php-cs-fixer": "^3.95",
         "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
-        "rector/rector": "^2.6",
+        "rector/rector": "^2.8",
         "slevomat/coding-standard": "^8.29",
         "symplify/easy-coding-standard": "^13.2"
     },

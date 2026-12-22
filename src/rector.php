@@ -42,6 +42,7 @@ use Rector\CodeQuality\Rector\Identical\SimplifyConditionsRector;
 use Rector\CodeQuality\Rector\Identical\StrlenZeroToIdenticalEmptyStringRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ConsecutiveNullCompareReturnsToNullCoalesceQueueRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfNotNullReturnRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfNullableReturnRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
@@ -267,6 +268,7 @@ return static function (RectorConfig $config): void {
         ConsecutiveNullCompareReturnsToNullCoalesceQueueRector::class,
         ConvertStaticToSelfRector::class,
         DirnameDirConcatStringToDirectStringPathRector::class,
+        ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
         FixClassCaseSensitivityVarDocblockRector::class,
         ForeachToInArrayRector::class,
