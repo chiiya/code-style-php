@@ -17,7 +17,6 @@ use Rector\CodeQuality\Rector\Class_\ReturnIteratorInDataProviderRector;
 use Rector\CodeQuality\Rector\ClassConstFetch\VariableConstFetchToClassConstFetchRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
-use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodeQuality\Rector\ClassMethod\OptionalParametersAfterRequiredRector;
 use Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
@@ -116,8 +115,6 @@ use Rector\DeadCode\Rector\If_\RemoveTypedPropertyDeadInstanceOfRector;
 use Rector\DeadCode\Rector\If_\RemoveUnusedNonEmptyArrayBeforeForeachRector;
 use Rector\DeadCode\Rector\If_\SimplifyIfElseWithSameContentRector;
 use Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector;
-use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
-use Rector\DeadCode\Rector\MethodCall\RemoveNullNamedArgOnNullDefaultParamRector;
 use Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector;
 use Rector\DeadCode\Rector\Plus\RemoveDeadZeroAndOneOperationRector;
 use Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector;
@@ -182,7 +179,6 @@ use Rector\Php84\Rector\Foreach_\ForeachToArrayFindKeyRector;
 use Rector\Php84\Rector\Foreach_\ForeachToArrayFindRector;
 use Rector\Php84\Rector\FuncCall\AddEscapeArgumentRector;
 use Rector\Php84\Rector\FuncCall\RoundingModeEnumRector;
-use Rector\Php84\Rector\MethodCall\NewMethodCallWithoutParenthesesRector;
 use Rector\Php84\Rector\Param\ExplicitNullableParamTypeRector;
 use Rector\Php85\Rector\ArrayDimFetch\ArrayFirstLastRector;
 use Rector\Php85\Rector\Class_\SleepToSerializeRector;
@@ -277,7 +273,6 @@ return static function (RectorConfig $config): void {
         InlineIfToExplicitIfRector::class,
         InlineIsAInstanceOfRector::class,
         IsAWithStringWithThirdArgumentRector::class,
-        LocallyCalledStaticMethodToNonStaticRector::class,
         LogicalToBooleanRector::class,
         NewArrayItemConcatAssignToAssignRector::class,
         NumberCompareToMaxFuncCallRector::class,
@@ -355,8 +350,6 @@ return static function (RectorConfig $config): void {
         RemoveMixedDocblockOverruledByNativeTypeRector::class,
         RemoveNextSameValueConditionRector::class,
         RemoveNonExistingVarAnnotationRector::class,
-        RemoveNullArgOnNullDefaultParamRector::class,
-        RemoveNullNamedArgOnNullDefaultParamRector::class,
         RemoveNullTagValueNodeRector::class,
         RemoveParentCallWithoutParentRector::class,
         RemoveParentDelegatingClassMethodRector::class,
@@ -455,7 +448,6 @@ return static function (RectorConfig $config): void {
         ForeachToArrayAnyRector::class,
         ForeachToArrayFindKeyRector::class,
         ForeachToArrayFindRector::class,
-        NewMethodCallWithoutParenthesesRector::class,
         RoundingModeEnumRector::class,
         // PHP 8.5
         AddOverrideAttributeToOverriddenPropertiesRector::class,
