@@ -2,6 +2,11 @@
 
 All notable changes to `code-style-php` will be documented in this file.
 
+## 4.2.0 - 2026-12-22
+
+- **Rector**: removed the 4 rules deprecated in Rector 2.9 (`LocallyCalledStaticMethodToNonStaticRector`, `NewMethodCallWithoutParenthesesRector`, `RemoveNullArgOnNullDefaultParamRector`, `RemoveNullNamedArgOnNullDefaultParamRector`); `NewMethodCallWithoutParenthesesRector` is covered by the php-cs-fixer rule `new_expression_parentheses`, which `@autoPHPMigration` enables for projects on PHP 8.4 and up.
+- **Rector**: updated the import paths of 3 rules that Rector has moved (`AddVoidReturnTypeWhereNoReturnRector`, `RemoveParentDelegatingClassMethodRector`, `ReturnTypeFromMockObjectRector`).
+
 ## 4.1.0 - 2026-11-05
 
 - **Rector**: removed the 26 rules deprecated in Rector 2.8, which no longer runs them and prints a warning for each on every run; added `ExplicitNullableObjectInstanceRector`, which replaces the deprecated nullable-object `instanceof` rules (`BinaryOpNullableToInstanceofRector`, `EmptyOnNullableObjectToInstanceOfRector`, `FlipTypeControlToUseExclusiveTypeRector`, `ObjectExplicitBoolCompareRector`, `WhileNullableToInstanceofRector`).
